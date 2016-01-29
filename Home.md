@@ -89,7 +89,6 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	pickapassword
 	service postgresql-9.4 start
 
-	copy data file check and set chown
 
 	CREATE EXTENSION pgaudit;
 	service postgresql-9.4 stop
