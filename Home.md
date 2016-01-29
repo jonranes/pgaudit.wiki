@@ -48,14 +48,14 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	cd /usr/local/pg-bdr-audit-build-source/
 	cp pgaudit /usr/local/pg-bdr-audit-build-source/postgresql-bdr/contrib/
 
+	--setup curl
+	yum install curl-devel
+	
 	--build curl
 	cd /usr/local/pg-bdr-audit-build-source/curl
 	./buildconf
 	--this won't make curlbuild.h so rename .dist
 	exit
-
-	--setup curl
-	yum install curl-devel
 
 	--copy curl into includes
 	su - postgres
