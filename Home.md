@@ -62,6 +62,7 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	cd /usr/local/pg-bdr-audit-build-source/
 	cp curl /usr/local/pg-bdr-audit-build-source/postgresql-bdr/include/
 
+	--install pgaudit
 	chown -R postgres.postgres /usr/local/pg-bdr-audit-build-source/*
 	su - postgres
 	cd /usr/local/pg-bdr-audit-build-source/postgresql-bdr/contrib/pgaudit
