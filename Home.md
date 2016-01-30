@@ -46,7 +46,7 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	--copy in pgaudit 
 	su - postgres
 	cd /usr/local/pg-bdr-audit-build-source/
-	cp pgaudit /usr/local/pg-bdr-audit-build-source/postgresql-bdr/contrib/
+	cp -R pgaudit /usr/local/pg-bdr-audit-build-source/postgresql-bdr/contrib/
 
 	--setup curl
 	yum install curl-devel
@@ -60,7 +60,7 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	--copy curl into includes
 	su - postgres
 	cd /usr/local/pg-bdr-audit-build-source/
-	cp curl /usr/local/pg-bdr-audit-build-source/postgresql-bdr/include/
+	cp -R curl /usr/local/pg-bdr-audit-build-source/postgresql-bdr/include/
 
 	--install pgaudit
 	chown -R postgres.postgres /usr/local/pg-bdr-audit-build-source/*
