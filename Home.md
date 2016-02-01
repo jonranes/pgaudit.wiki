@@ -4,6 +4,7 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	mkdir /usr/local/pg-bdr-audit-build-source
 	chown -R postgres.postgres /usr/local/pg-bdr-audit-build-source
 
+	?docbook xsltproc
 	yum -y groupinstall "Development tools"
 	yum install -y bison-devel readline-devel zlib-devel openssl-devel wget git jade sgml-common docbook stylesheets sgml-tools xsltproc libxslt
 
@@ -49,23 +50,25 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	cp -R pgaudit /usr/local/pg-bdr-audit-build-source/postgresql-bdr/contrib/
 
 	--setup curl
-	yum install curl-devel
-	
+	yum -y install curl-devel
+
 	--build curl
+	su - postgres
 	cd /usr/local/pg-bdr-audit-build-source/curl
 	./buildconf
-	--this won't make curlbuild.h so rename .dist
-	exit
+	cd /usr/local/pg-bdr-audit-build-source/curl/include/curl/
+	mv curlbuild.h.dist curlbuild.h
 
 	--copy curl into includes
-	su - postgres
 	cd /usr/local/pg-bdr-audit-build-source/
 	cp -R curl /usr/local/pg-bdr-audit-build-source/postgresql-bdr/include/
+	exit 
 
 	--install pgaudit
 	chown -R postgres.postgres /usr/local/pg-bdr-audit-build-source/*
 	su - postgres
 	cd /usr/local/pg-bdr-audit-build-source/postgresql-bdr/contrib/pgaudit
+	--replace yourservername in gelfoutput.c in int* post_gelf
 	make 
 	exit
 	cd /usr/local/pg-bdr-audit-build-source/postgresql-bdr/contrib/pgaudit
