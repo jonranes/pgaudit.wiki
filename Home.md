@@ -4,9 +4,8 @@ Install on Centos 6.5 might go something like below.  You will also need to put 
 	mkdir /usr/local/pg-bdr-audit-build-source
 	chown -R postgres.postgres /usr/local/pg-bdr-audit-build-source
 
-	?docbook xsltproc
 	yum -y groupinstall "Development tools"
-	yum install -y bison-devel readline-devel zlib-devel openssl-devel wget git jade sgml-common docbook stylesheets sgml-tools xsltproc libxslt
+	yum install -y bison-devel readline-devel zlib-devel openssl-devel wget git
 
 	su - postgres
 	cd /usr/local/pg-bdr-audit-build-source
